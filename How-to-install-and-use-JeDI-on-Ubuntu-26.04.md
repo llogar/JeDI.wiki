@@ -1,1 +1,130 @@
-Welcome to the JeDI wiki!
+First install required packages:
+```
+$ sudo apt install git build-essential maven ant automake libtool-bin pkg-config pcscd pcsc-tools help2man openjdk-17-jdk-headless \
+  opensc libengine-pkcs11-openssl libpcsclite-dev libssl-dev libeac-dev
+```
+Add engine section to `/etc/ssl/openssl.cnf`:
+```
+--- a/etc/ssl/openssl.cnf
++++ b/etc/ssl/openssl.cnf
+@@ -52,6 +52,7 @@
+ 
+ [openssl_init]
+ providers = provider_sect
++engines = engine_section
+ 
+ # List of providers to load
+ [provider_sect]
+@@ -391,3 +392,12 @@
+ 
+ .include /var/lib/crypto-config/profiles/current/openssl.conf.d
+ .include /etc/ssl/openssl.conf.d
++
++[engine_section]
++pkcs11 = pkcs11_section
++
++[pkcs11_section]
++engine_id = pkcs11
++dynamic_path = /usr/lib/x86_64-linux-gnu/engines-3/pkcs11.so
++MODULE_PATH = /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so
++init = 0
+```
+_vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
+```
+--- a/usr/lib/systemd/system/pcscd.service
++++ b/usr/lib/systemd/system/pcscd.service
+@@ -5,7 +5,7 @@
+ Documentation=man:pcscd(8)
+ 
+ [Service]
+-ExecStart=/usr/sbin/pcscd --foreground --auto-exit $PCSCD_ARGS
++ExecStart=/usr/sbin/pcscd --foreground $PCSCD_ARGS
+ ExecReload=/usr/sbin/pcscd --hotplug
+ EnvironmentFile=-/etc/default/pcscd
+ User=pcscd
+```
+Reload _systemd_ configuration
+```
+sudo systemctl daemon-reload
+```
+Fetch, compile and install _vpcd_ - a virtual smartcard reader driver:
+```
+cd
+git clone -b JeDI https://github.com/llogar/vsmartcard
+cd vsmartcard/virtualsmartcard
+autoreconf -vis
+./configure --prefix=/usr --enable-serialdropdir=/usr/lib/pcsc/drivers/vpcd --enable-serialconfdir=/etc/reader.conf.d
+make 
+sudo make install
+```
+Once a _vpcd_ is installed, restart _pcscd_:
+```
+$ sudo service pcscd restart
+```
+For the next steps java will be needed, so export some variables:
+```
+$ export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+$ export JC_CLASSIC_HOME=$HOME/JeDI/tools/oracle_javacard_sdks/jc305u3_kit
+```
+Fetch and compile _JeDI_ - an **eOI** javacard applet:
+```
+$ cd
+$ git clone https://github.com/llogar/JeDI
+$ cd JeDI
+$ ant
+```
+Fetch and compile _JCardSim_ - a javacard simulator framework:
+```
+$ cd
+$ git clone -b JeDI https://github.com/llogar/jcardsim
+$ cd jcardsim
+$ mvn initialize
+$ mvn install
+```
+You can start the simulator now:
+```
+$ ~/JeDI/tools/JeDI-vsmartcard.sh start
+```
+After a couple of seconds you should see something like this:
+```
+VSmartCard running as PID 13810; config: /home/user/jedi/build/jcardsim/jcardsim_JeDI.cfg; log: /home/jedi/JeDI/build/jcardsim/jcardsim.log
+# Detected readers (pcsc)
+Nr.  Card  Features  Name
+0    Yes             Virtual PCD 00 00
+Creating applet instance E828BD080F014E585030
+Using reader with a card: Virtual PCD 00 00
+Sending: 80 B8 00 00 33 0A E8 28 BD 08 0F 01 4E 58 50 30 00 26 C9 24 E1 0A E8 28 BD 08 0F 01 4E 58 50 30 E0 01 31 31 32 32 33 33 31 32 33 34 35 36 39 38 37 36 35 34 33 32 31 30 00 
+Received (SW1=0x90, SW2=0x00):
+E8 28 BD 08 0F 01 4E 58 50 30 .(....NXP0
+Creating applet instance E828BD080F014E585031
+Using reader with a card: Virtual PCD 00 00
+Sending: 80 B8 00 00 33 0A E8 28 BD 08 0F 01 4E 58 50 31 00 26 C9 24 E1 0A E8 28 BD 08 0F 01 4E 58 50 31 E0 01 31 31 32 32 33 33 31 32 33 34 35 36 39 38 37 36 35 34 33 32 31 30 00 
+Received (SW1=0x90, SW2=0x00):
+E8 28 BD 08 0F 01 4E 58 50 31 .(....NXP1
+Both JeDI applet instances are installed. Stop the simulator with: JeDI/tools/JeDI-vsmartcard.sh stop
+One card. Two interfaces. One Force.
+```
+Before testing the virtual card, do not forget to set the CAN:
+```
+$ export EOI_CAN=112233
+```
+Now you can use the card as you would a real one:
+```
+$ printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
+   -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -verify_quiet
+engine "pkcs11" set.
+Connecting to 127.0.0.1
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 22:31:57 GMT
+Server: Apache/2.4.25 (Raspbian)
+Cache-Control: no-store
+Vary: Accept-Encoding
+Connection: close
+Content-Type: text/plain; charset=utf-8
+
+Chain: verified
+SI-TRUST eID Root
+    SI-TRUST eID Visoka raven
+        Fran Novak (eOI - prijava)
+```
+
