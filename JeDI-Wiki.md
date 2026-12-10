@@ -40,7 +40,7 @@ Add _engines_ section to `/etc/ssl/openssl.cnf`:
  ####################################################################
  [ ca ]
 ```
-vpcd doesn't like pcscd's auto-exit, so disable it:
+_vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
 ```
 --- a/usr/lib/systemd/system/pcscd.service
 +++ b/usr/lib/systemd/system/pcscd.service
