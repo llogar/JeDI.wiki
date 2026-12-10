@@ -5,7 +5,7 @@ $ sudo apt install git build-essential maven ant automake libtool-bin pkg-config
      pcscd pcsc-tools help2man openjdk-17-jdk-headless opensc libengine-pkcs11-openssl \
      libpcsclite-dev libssl-dev libeac-dev
 ```
-Add engine section to `/etc/ssl/openssl.cnf`:
+Add _engines_ section to `/etc/ssl/openssl.cnf`:
 ```
 --- a/etc/ssl/openssl.cnf
 +++ b/etc/ssl/openssl.cnf
