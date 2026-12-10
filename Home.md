@@ -1,3 +1,4 @@
+# How to install and use JeDI on Ubuntu 26.04
 First install required packages:
 ```
 $ sudo apt install git build-essential maven ant automake libtool-bin pkg-config \
