@@ -119,7 +119,48 @@ Before testing the virtual card, if wireless reader is simulated (you can change
 ```
 $ export EOI_CAN=112233
 ```
+Check if card and reader are recognized:
+```
+$ opensc-tool --atr
+Using reader with a card: Virtual PCD 00 00
+3b:85:80:01:80:73:c8:21:10:0e
+```
 Now you can use the card as you would a real one:
+```
+$ pkcs11-tool --list-slots
+Available slots:
+Slot 0 (0x0): Virtual PCD 00 00
+  token label        : Prijava brez PIN-a
+  token manufacturer : NXP
+  token model        : ChipDocLite
+  token flags        : login required, token initialized, PIN initialized, readonly
+  hardware version   : 0.0
+  firmware version   : 0.0
+  serial num         : e0dcaa537596b205
+  pin min/max        : 6/6
+  uri                : pkcs11:model=ChipDocLite;manufacturer=NXP;serial=e0dcaa537596b205;token=Prijava%20brez%20PIN-a
+Slot 1 (0x1): Virtual PCD 00 00
+  token label        : Podpis in prijava (Norm PIN)
+  token manufacturer : NXP
+  token model        : ChipDocLite
+  token flags        : login required, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.0
+  serial num         : e0dcaa537596b205
+  pin min/max        : 6/6
+  uri                : pkcs11:model=ChipDocLite;manufacturer=NXP;serial=e0dcaa537596b205;token=Podpis%20in%20prijava%20%28Norm%20PIN%29
+Slot 2 (0x2): Virtual PCD 00 00
+  token label        : Podpis in prijava (Sig PIN)
+  token manufacturer : NXP
+  token model        : ChipDocLite
+  token flags        : login required, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.0
+  serial num         : e0dcaa537596b205
+  pin min/max        : 6/6
+  uri                : pkcs11:model=ChipDocLite;manufacturer=NXP;serial=e0dcaa537596b205;token=Podpis%20in%20prijava%20%28Sig%20PIN%29
+```
+...use the _Fran Novak (eOI - prijava)_ certificate for mutual TLS:
 ```
 $ printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
    -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -verify_quiet
