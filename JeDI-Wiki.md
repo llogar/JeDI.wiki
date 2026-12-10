@@ -171,7 +171,8 @@ Slot 2 (0x2): Virtual PCD 00 00
 ...use the _Fran Novak (eOI - prijava)_ certificate for client certificate _TLS_ authentication:
 ```
 printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
-   -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -```
+   -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet  -verify_quiet
+```
 ```
 verify_quiet
 engine "pkcs11" set.
