@@ -115,7 +115,7 @@ E8 28 BD 08 0F 01 4E 58 50 31 .(....NXP1
 Both JeDI applet instances are installed. Stop the simulator with: JeDI/tools/JeDI-vsmartcard.sh stop
 One card. Two interfaces. One Force.
 ```
-Before testing the virtual card, do not forget to set the CAN (initial PIN is **123456** and PUK is **9876543210**):
+Before testing the virtual card, if wireless reader is simulated (you can change reader type by editing `JeDI-vsmartcard.sh`), do not forget to set the CAN (initial PIN is **123456** and PUK is **9876543210**):
 ```
 $ export EOI_CAN=112233
 ```
