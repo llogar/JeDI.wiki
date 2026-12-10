@@ -98,7 +98,7 @@ $ ~/JeDI/tools/JeDI-vsmartcard.sh start
 ```
 After a couple of seconds you should see something like this:
 ```
-VSmartCard running as PID 13810; config: /home/user/jedi/build/jcardsim/jcardsim_JeDI.cfg; log: /home/jedi/JeDI/build/jcardsim/jcardsim.log
+VSmartCard running as PID 13810; config: /home/jedi/JeDI/build/jcardsim/jcardsim_JeDI.cfg; log: /home/jedi/JeDI/build/jcardsim/jcardsim.log
 # Detected readers (pcsc)
 Nr.  Card  Features  Name
 0    Yes             Virtual PCD 00 00
@@ -112,7 +112,7 @@ Using reader with a card: Virtual PCD 00 00
 Sending: 80 B8 00 00 33 0A E8 28 BD 08 0F 01 4E 58 50 31 00 26 C9 24 E1 0A E8 28 BD 08 0F 01 4E 58 50 31 E0 01 31 31 32 32 33 33 31 32 33 34 35 36 39 38 37 36 35 34 33 32 31 30 00 
 Received (SW1=0x90, SW2=0x00):
 E8 28 BD 08 0F 01 4E 58 50 31 .(....NXP1
-Both JeDI applet instances are installed. Stop the simulator with: JeDI/tools/JeDI-vsmartcard.sh stop
+Both JeDI applet instances are installed. Stop the simulator with: ~/JeDI/tools/JeDI-vsmartcard.sh stop
 One card. Two interfaces. One Force.
 ```
 Before testing the virtual card, if wireless reader is simulated (you can change reader type by editing `JeDI-vsmartcard.sh`), do not forget to set the CAN (initial PIN is **123456** and PUK is **9876543210**):
