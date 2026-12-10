@@ -7,8 +7,8 @@ $ sudo apt install git build-essential maven ant automake libtool-bin pkg-config
 ```
 Add _engines_ section to `/etc/ssl/openssl.cnf`:
 ```
---- /etc/ssl/openssl.cnf
-+++ /etc/ssl/openssl.cnf
+--- a/etc/ssl/openssl.cnf
++++ b/etc/ssl/openssl.cnf
 @@ -52,6 +52,7 @@
  
  [openssl_init]
@@ -42,8 +42,8 @@ Add _engines_ section to `/etc/ssl/openssl.cnf`:
 ```
 _vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
 ```
---- /usr/lib/systemd/system/pcscd.service
-+++ /usr/lib/systemd/system/pcscd.service
+--- a/usr/lib/systemd/system/pcscd.service
++++ b/usr/lib/systemd/system/pcscd.service
 @@ -5,7 +5,7 @@
  Documentation=man:pcscd(8)
  
@@ -53,6 +53,10 @@ _vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
  ExecReload=/usr/sbin/pcscd --hotplug
  EnvironmentFile=-/etc/default/pcscd
  User=pcscd
+```
+Here is oneliner to do it:
+```
+wget -qO- https://raw.githubusercontent.com/llogar/JeDI/refs/heads/main/patches/ubuntu_sysconf.patch | sudo patch -d / -p 1
 ```
 Reload _systemd_ configuration
 ```
