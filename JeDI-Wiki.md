@@ -160,7 +160,7 @@ Slot 2 (0x2): Virtual PCD 00 00
   pin min/max        : 6/6
   uri                : pkcs11:model=ChipDocLite;manufacturer=NXP;serial=e0dcaa537596b205;token=Podpis%20in%20prijava%20%28Sig%20PIN%29
 ```
-...use the _Fran Novak (eOI - prijava)_ certificate for mutual TLS:
+...use the _Fran Novak (eOI - prijava)_ certificate for client certificate TLS authentication:
 ```
 $ printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
    -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -verify_quiet
