@@ -17,21 +17,28 @@ Add _engines_ section to `/etc/ssl/openssl.cnf`:
  
  # List of providers to load
  [provider_sect]
-@@ -391,3 +392,12 @@
+@@ -60,6 +61,9 @@
+ # included fipsmodule.cnf.
+ # fips = fips_sect
  
- .include /var/lib/crypto-config/profiles/current/openssl.conf.d
- .include /etc/ssl/openssl.conf.d
-+
 +[engine_sect]
-+pkcs11 = pkcs11_section
++pkcs11 = pkcs11_sect
 +
-+[pkcs11_section]
+ # If no providers are activated explicitly, the default one is activated implicitly.
+ # See man 7 OSSL_PROVIDER-default for more details.
+ #
+@@ -71,6 +75,11 @@
+ [default_sect]
+ # activate = 1
+ 
++[pkcs11_sect]
 +engine_id = pkcs11
 +dynamic_path = /usr/lib/x86_64-linux-gnu/engines-3/pkcs11.so
 +MODULE_PATH = /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so
 +init = 0
-```
-_vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
+ 
+ ####################################################################
+ [ ca ]
 ```
 --- a/usr/lib/systemd/system/pcscd.service
 +++ b/usr/lib/systemd/system/pcscd.service
