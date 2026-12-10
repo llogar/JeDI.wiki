@@ -1,7 +1,7 @@
 # How to install and use JeDI on Ubuntu 26.04
 First install required packages:
 ```
-$ sudo apt install git build-essential maven ant automake libtool-bin pkg-config \
+sudo apt install git build-essential maven ant automake libtool-bin pkg-config \
      pcscd pcsc-tools help2man openjdk-17-jdk-headless opensc libengine-pkcs11-openssl \
      libpcsclite-dev libssl-dev libeac-dev
 ```
@@ -56,49 +56,49 @@ _vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
 ```
 Here is a oneliner to do it:
 ```
-$ wget -qO- https://raw.githubusercontent.com/llogar/JeDI/refs/heads/main/patches/ubuntu_sysconf.patch | sudo patch -d / -p 1
+wget -qO- https://raw.githubusercontent.com/llogar/JeDI/refs/heads/main/patches/ubuntu_sysconf.patch | sudo patch -d / -p 1
 ```
 Reload _systemd_ configuration
 ```
-$ sudo systemctl daemon-reload
+sudo systemctl daemon-reload
 ```
 Fetch, compile and install _vpcd_ - a virtual smartcard reader driver:
 ```
-$ cd
-$ git clone -b JeDI git@github.com:llogar/vsmartcard.git
-$ cd vsmartcard/virtualsmartcard
-$ autoreconf -vis
-$ ./configure --prefix=/usr --enable-serialdropdir=/usr/lib/pcsc/drivers/vpcd --enable-serialconfdir=/etc/reader.conf.d
-$ make 
-$ sudo make install
+cd
+git clone -b JeDI git@github.com:llogar/vsmartcard.git
+cd vsmartcard/virtualsmartcard
+autoreconf -vis
+./configure --prefix=/usr --enable-serialdropdir=/usr/lib/pcsc/drivers/vpcd --enable-serialconfdir=/etc/reader.conf.d
+make 
+sudo make install
 ```
 Once a _vpcd_ is installed, restart _pcscd_:
 ```
-$ sudo service pcscd restart
+sudo service pcscd restart
 ```
 For the next steps java will be needed, so export some variables:
 ```
-$ export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-$ export JC_CLASSIC_HOME=$HOME/JeDI/tools/oracle_javacard_sdks/jc305u3_kit
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export JC_CLASSIC_HOME=$HOME/JeDI/tools/oracle_javacard_sdks/jc305u3_kit
 ```
 Fetch and compile _JeDI_ - an **eOI** javacard applet:
 ```
-$ cd
-$ git clone git@github.com:llogar/JeDI.git
-$ cd JeDI
-$ ant
+cd
+git clone git@github.com:llogar/JeDI.git
+cd JeDI
+ant
 ```
 Fetch and compile _JCardSim_ - a javacard simulator framework:
 ```
-$ cd
-$ git clone -b JeDI git@github.com:llogar/jcardsim.git
-$ cd jcardsim
-$ mvn initialize
-$ mvn install
+cd
+git clone -b JeDI git@github.com:llogar/jcardsim.git
+cd jcardsim
+mvn initialize
+mvn install
 ```
 You can start the simulator now:
 ```
-$ ~/JeDI/tools/JeDI-vsmartcard.sh start
+~/JeDI/tools/JeDI-vsmartcard.sh start
 ```
 After a couple of seconds you should see something like this:
 ```
@@ -121,17 +121,17 @@ One card. Two interfaces. One Force.
 ```
 Before testing the virtual card, if wireless reader is simulated (you can change reader type by editing `JeDI-vsmartcard.sh`), do not forget to set the CAN (initial PIN is **123456** and PUK is **9876543210**):
 ```
-$ export EOI_CAN=112233
+export EOI_CAN=112233
 ```
 Check if card and reader are recognized:
 ```
-$ opensc-tool --atr
+opensc-tool --atr
 Using reader with a card: Virtual PCD 00 00
 3b:85:80:01:80:73:c8:21:10:0e
 ```
 Now you can use the card as you would a real one:
 ```
-$ pkcs11-tool --list-slots
+pkcs11-tool --list-slots
 Available slots:
 Slot 0 (0x0): Virtual PCD 00 00
   token label        : Prijava brez PIN-a
@@ -166,7 +166,7 @@ Slot 2 (0x2): Virtual PCD 00 00
 ```
 ...use the _Fran Novak (eOI - prijava)_ certificate for client certificate _TLS_ authentication:
 ```
-$ printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
+printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
    -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -verify_quiet
 engine "pkcs11" set.
 Connecting to 127.0.0.1
