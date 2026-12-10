@@ -126,12 +126,16 @@ export EOI_CAN=112233
 Check if card and reader are recognized:
 ```
 opensc-tool --atr
+```
+```
 Using reader with a card: Virtual PCD 00 00
 3b:85:80:01:80:73:c8:21:10:0e
 ```
 Now you can use the card as you would a real one:
 ```
 pkcs11-tool --list-slots
+```
+```
 Available slots:
 Slot 0 (0x0): Virtual PCD 00 00
   token label        : Prijava brez PIN-a
@@ -167,7 +171,9 @@ Slot 2 (0x2): Virtual PCD 00 00
 ...use the _Fran Novak (eOI - prijava)_ certificate for client certificate _TLS_ authentication:
 ```
 printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -connect www.mtls.local:443 -servername www.mtls.local -engine pkcs11 -keyform ENGINE \
-   -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -verify_quiet
+   -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet -```
+```
+verify_quiet
 engine "pkcs11" set.
 Connecting to 127.0.0.1
 HTTP/1.1 200 OK
