@@ -60,13 +60,12 @@ sudo systemctl daemon-reload
 ```
 Fetch, compile and install _vpcd_ - a virtual smartcard reader driver:
 ```
-cd
-git clone -b JeDI https://github.com/llogar/vsmartcard
-cd vsmartcard/virtualsmartcard
-autoreconf -vis
-./configure --prefix=/usr --enable-serialdropdir=/usr/lib/pcsc/drivers/vpcd --enable-serialconfdir=/etc/reader.conf.d
-make 
-sudo make install
+$ git clone -b JeDI https://github.com/llogar/vsmartcard
+$ cd vsmartcard/virtualsmartcard
+$ autoreconf -vis
+$ ./configure --prefix=/usr --enable-serialdropdir=/usr/lib/pcsc/drivers/vpcd --enable-serialconfdir=/etc/reader.conf.d
+$ make 
+$ sudo make install
 ```
 Once a _vpcd_ is installed, restart _pcscd_:
 ```
