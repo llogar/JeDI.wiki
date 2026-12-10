@@ -13,7 +13,7 @@ Add _engines_ section to `/etc/ssl/openssl.cnf`:
  
  [openssl_init]
  providers = provider_sect
-+engines = engine_section
++engines = engine_sect
  
  # List of providers to load
  [provider_sect]
@@ -22,7 +22,7 @@ Add _engines_ section to `/etc/ssl/openssl.cnf`:
  .include /var/lib/crypto-config/profiles/current/openssl.conf.d
  .include /etc/ssl/openssl.conf.d
 +
-+[engine_section]
++[engine_sect]
 +pkcs11 = pkcs11_section
 +
 +[pkcs11_section]
