@@ -54,7 +54,7 @@ _vpcd_ doesn't like _pcscd_'s **auto-exit**, so disable it:
  EnvironmentFile=-/etc/default/pcscd
  User=pcscd
 ```
-Here is oneliner to do it:
+Here is a oneliner to do it:
 ```
 $ wget -qO- https://raw.githubusercontent.com/llogar/JeDI/refs/heads/main/patches/ubuntu_sysconf.patch | sudo patch -d / -p 1
 ```
