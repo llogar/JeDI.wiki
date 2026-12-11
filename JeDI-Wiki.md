@@ -116,8 +116,14 @@ Using reader with a card: Virtual PCD 00 00
 Sending: 80 B8 00 00 33 0A E8 28 BD 08 0F 01 4E 58 50 31 00 26 C9 24 E1 0A E8 28 BD 08 0F 01 4E 58 50 31 E0 01 31 31 32 32 33 33 31 32 33 34 35 36 39 38 37 36 35 34 33 32 31 30 00 
 Received (SW1=0x90, SW2=0x00):
 E8 28 BD 08 0F 01 4E 58 50 31 .(....NXP1
-Both JeDI applet instances are installed. Stop the simulator with: ~/JeDI/tools/JeDI-vsmartcard.sh stop
-One card. Two interfaces. One Force.
+Creating applet instance A0000002471001
+Using reader with a card: Virtual PCD 00 00
+Sending: 80 B8 00 00 30 0A E8 28 BD 08 0F 01 4E 58 50 30 00 23 C9 21 E1 07 A0 00 00 02 47 10 01 E0 01 31 31 32 32 33 33 31 32 33 34 35 36 39 38 37 36 35 34 33 32 31 30 00 
+Received (SW1=0x90, SW2=0x00):
+E8 28 BD 08 0F 01 4E 58 50 30 .(....NXP0
+JeDI applet instances are installed. Stop the simulator with: /home/c7vpn/JeDI/tools/JeDI-vsmartcard.sh stop
+ATR: 3B8580018073C821100E (contactless)
+Trust the Force. Verify the Signature.
 ```
 Before testing the virtual card, if wireless reader is simulated (you can change reader type by editing `JeDI-vsmartcard.sh`), do not forget to set the CAN (initial PIN is **123456** and PUK is **9876543210**):
 ```
