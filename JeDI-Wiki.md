@@ -4,6 +4,7 @@ Oneliner for a virgin Ubuntu install (test mutual TLS auth will be done on www.m
 wget -qO- https://raw.githubusercontent.com/llogar/JeDI/refs/heads/main/tools/build_JeDI.sh | WEB_SERVER=www.mtls.local bash
 ```
 Or do it yourself, step by step:
+<br><br>
 First install required packages:
 ```
 sudo apt install -y git curl build-essential maven ant automake libtool-bin pkg-config \
