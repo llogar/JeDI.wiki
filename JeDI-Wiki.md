@@ -1,5 +1,5 @@
 # How to install and use JeDI on Ubuntu 26.04
-Oneliner for a virgin Ubuntu install (test mutual TLS auth will be done on www.mtls.local):
+Oneliner for a virgin _Ubuntu 26.04_ install (test mutual TLS auth will be done on www.mtls.local):
 ```
 wget -qO- https://raw.githubusercontent.com/llogar/JeDI/refs/heads/main/tools/build_JeDI.sh | WEB_SERVER=www.mtls.local bash
 ```
