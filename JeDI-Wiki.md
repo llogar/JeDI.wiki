@@ -186,7 +186,6 @@ printf 'GET /mtls HTTP/1.0\r\nHost: www.mtls.local\r\n\r\n' | openssl s_client -
    -key "pkcs11:token=Podpis in prijava (Norm PIN)?pin-value=123456" -cert "$HOME/JeDI/certs/Podpis in prijava/Fran Novak (eOI - prijava).crt" -quiet  -verify_quiet
 ```
 ```
-verify_quiet
 engine "pkcs11" set.
 Connecting to 127.0.0.1
 HTTP/1.1 200 OK
