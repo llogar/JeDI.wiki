@@ -71,6 +71,7 @@ sudo systemctl daemon-reload
 Fetch, compile and install _vpcd_ - a virtual smartcard reader driver:
 ```
 cd
+rm -rf vsmartcard
 git clone -b JeDI https://github.com/llogar/vsmartcard.git
 cd vsmartcard/virtualsmartcard
 autoreconf -vis
@@ -90,6 +91,7 @@ export JC_CLASSIC_HOME=$HOME/JeDI/tools/oracle_javacard_sdks/jc305u3_kit
 Fetch and compile _JeDI_ - an **eOI** javacard applet:
 ```
 cd
+rm -rf JeDI
 git clone https://github.com/llogar/JeDI.git
 cd JeDI
 ant
@@ -97,6 +99,7 @@ ant
 Fetch and compile _JCardSim_ - a javacard simulator framework:
 ```
 cd
+rm -rf jcardsim
 git clone -b JeDI https://github.com/llogar/jcardsim.git
 cd jcardsim
 mvn initialize
