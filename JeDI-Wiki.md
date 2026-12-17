@@ -81,7 +81,16 @@ sudo make install
 ```
 Once a _vpcd_ is installed, restart _pcscd_:
 ```
-sudo service pcscd restart
+sudo systemctl restart pcscd.service
+```
+Check if virtual reader has been created:
+```
+opensc-tool --list-readers
+```
+```
+# Detected readers (pcsc)
+Nr.  Card  Features  Name
+0    No              Virtual PCD 00 00
 ```
 For the next steps java will be needed, so export some variables:
 ```
