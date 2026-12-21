@@ -109,7 +109,7 @@ Fetch and compile _JCardSim_ - a javacard simulator framework:
 ```
 cd
 rm -rf jcardsim
-git clone -b JeDI https://github.com/llogar/jcardsim.git
+git clone -b JeDI-jcardsim https://github.com/llogar/jcardsim.git
 cd jcardsim
 mvn initialize
 mvn install
